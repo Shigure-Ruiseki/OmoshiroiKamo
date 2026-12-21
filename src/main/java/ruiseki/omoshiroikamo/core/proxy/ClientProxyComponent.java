@@ -29,8 +29,8 @@ import lombok.EqualsAndHashCode;
 import ruiseki.omoshiroikamo.core.client.icon.IconProvider;
 import ruiseki.omoshiroikamo.core.client.key.IKeyRegistry;
 import ruiseki.omoshiroikamo.core.integration.LibMods;
-import ruiseki.omoshiroikamo.core.integration.nei.NEIConfig;
 import ruiseki.omoshiroikamo.core.network.PacketHandler;
+import ruiseki.omoshiroikamo.integration.nei.NEIReloadHandlers;
 
 /**
  * Base proxy for the client side.
@@ -205,7 +205,7 @@ public abstract class ClientProxyComponent extends CommonProxyComponent implemen
     @Override
     public void reloadNEI() {
         if (LibMods.NotEnoughItems.isLoaded()) {
-            NEIConfig.reloadModularMachineryRecipes();
+            NEIReloadHandlers.runAll();
         }
     }
 }

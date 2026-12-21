@@ -36,15 +36,14 @@ import ruiseki.omoshiroikamo.core.event.UpdateNotificationHandler;
 import ruiseki.omoshiroikamo.core.helper.MinecraftHelpers;
 import ruiseki.omoshiroikamo.core.init.ModBase;
 import ruiseki.omoshiroikamo.core.integration.LibMods;
-import ruiseki.omoshiroikamo.core.integration.nei.NEIConfig;
 import ruiseki.omoshiroikamo.core.integration.structureLib.StructureCompat;
 import ruiseki.omoshiroikamo.core.integration.waila.WailaCompat;
 import ruiseki.omoshiroikamo.core.proxy.ICommonProxy;
 import ruiseki.omoshiroikamo.core.update.UpdateChecker;
+import ruiseki.omoshiroikamo.integration.nei.NEIConfig;
 import ruiseki.omoshiroikamo.module.chickens.ChickensModule;
 import ruiseki.omoshiroikamo.module.cows.CowsModule;
 import ruiseki.omoshiroikamo.module.dml.DMLModule;
-import ruiseki.omoshiroikamo.module.machinery.MachineryModule;
 import ruiseki.omoshiroikamo.module.multiblock.MultiBlockModule;
 
 @Mod(
@@ -81,7 +80,6 @@ public class OmoshiroiKamo extends ModBase {
         registerModule(new ChickensModule());
         registerModule(new CowsModule());
         registerModule(new DMLModule());
-        registerModule(new MachineryModule());
         registerModule(new MultiBlockModule());
     }
 

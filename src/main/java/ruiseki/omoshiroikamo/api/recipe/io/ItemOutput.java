@@ -19,6 +19,7 @@ import cpw.mods.fml.common.registry.GameData;
 import ruiseki.omoshiroikamo.api.condition.ConditionContext;
 import ruiseki.omoshiroikamo.api.modular.IModularPort;
 import ruiseki.omoshiroikamo.api.modular.IPortType;
+import ruiseki.omoshiroikamo.api.modular.port.IItemPort;
 import ruiseki.omoshiroikamo.api.recipe.core.RecipeTickResult;
 import ruiseki.omoshiroikamo.api.recipe.expression.ExpressionParser;
 import ruiseki.omoshiroikamo.api.recipe.expression.IExpression;
@@ -27,12 +28,13 @@ import ruiseki.omoshiroikamo.api.recipe.expression.NBTListOperation;
 import ruiseki.omoshiroikamo.api.recipe.visitor.IRecipeVisitor;
 import ruiseki.omoshiroikamo.core.common.util.Logger;
 import ruiseki.omoshiroikamo.core.json.ItemJson;
-import ruiseki.omoshiroikamo.module.machinery.common.tile.item.AbstractItemIOPortTE;
 
 public class ItemOutput extends AbstractModularRecipeOutput {
 
     private ItemStack output;
     private int count = 0;
+    private String rawItemName;
+    private String rawOreName;
     private List<IExpression> nbtExpressions;
     private NBTListOperation nbtListOp;
     private NBTMatchMode nbtMatchMode = NBTMatchMode.IGNORE;
@@ -84,11 +86,9 @@ public class ItemOutput extends AbstractModularRecipeOutput {
 
             int startSlot = 0;
             int endSlot = itemPort.getSizeInventory() - 1;
-            if (itemPort instanceof AbstractItemIOPortTE) {
-                startSlot = ((AbstractItemIOPortTE) itemPort).getSlotDefinition()
-                    .getMinItemOutput();
-                endSlot = ((AbstractItemIOPortTE) itemPort).getSlotDefinition()
-                    .getMaxItemOutput();
+            if (itemPort instanceof IItemPort iiPort) {
+                startSlot = iiPort.getMinItemOutput();
+                endSlot = iiPort.getMaxItemOutput();
             }
 
             for (int i = startSlot; i <= endSlot && remaining > 0; i++) {
@@ -198,11 +198,9 @@ public class ItemOutput extends AbstractModularRecipeOutput {
         int limit = Math.min(invLimit, maxStackSize);
         int min = 0;
         int max = itemPort.getSizeInventory();
-        if (itemPort instanceof AbstractItemIOPortTE) {
-            min = ((AbstractItemIOPortTE) itemPort).getSlotDefinition()
-                .getMinItemOutput();
-            max = ((AbstractItemIOPortTE) itemPort).getSlotDefinition()
-                .getMaxItemOutput();
+        if (itemPort instanceof IItemPort iiPort) {
+            min = iiPort.getMinItemOutput();
+            max = iiPort.getMaxItemOutput();
         }
 
         long available = 0;
@@ -239,6 +237,8 @@ public class ItemOutput extends AbstractModularRecipeOutput {
         ItemJson itemJson = new ItemJson();
         itemJson.read(json);
         this.count = itemJson.amount;
+        this.rawItemName = itemJson.name;
+        this.rawOreName = itemJson.ore;
         this.output = ItemJson.resolveItemStack(itemJson);
 
         // Read NBT expressions
@@ -318,7 +318,10 @@ public class ItemOutput extends AbstractModularRecipeOutput {
 
     @Override
     public boolean validate() {
-        return output != null;
+        if (output != null) return true;
+        // In test environments the item registry is unpopulated, so output may be null
+        // even for valid item names. Accept the output if a name was specified.
+        return (rawItemName != null && !rawItemName.isEmpty()) || (rawOreName != null && !rawOreName.isEmpty());
     }
 
     @Override

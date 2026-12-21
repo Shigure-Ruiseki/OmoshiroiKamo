@@ -9,11 +9,11 @@ import com.google.gson.JsonObject;
 import ruiseki.omoshiroikamo.api.condition.ConditionContext;
 import ruiseki.omoshiroikamo.api.modular.IModularPort;
 import ruiseki.omoshiroikamo.api.modular.IPortType;
+import ruiseki.omoshiroikamo.api.modular.port.IEssentiaPort;
 import ruiseki.omoshiroikamo.api.recipe.expression.ConstantExpression;
 import ruiseki.omoshiroikamo.api.recipe.expression.ExpressionParser;
 import ruiseki.omoshiroikamo.api.recipe.expression.ExpressionsParser;
 import ruiseki.omoshiroikamo.api.recipe.visitor.IRecipeVisitor;
-import ruiseki.omoshiroikamo.module.machinery.common.tile.essentia.AbstractEssentiaPortTE;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.IAspectContainer;
 
@@ -79,8 +79,8 @@ public class EssentiaOutput extends AbstractModularRecipeOutput {
             int currentAmount = container.containerContains(aspect);
             int maxCapacity = 0;
 
-            if (port instanceof AbstractEssentiaPortTE) {
-                maxCapacity = ((AbstractEssentiaPortTE) port).getMaxCapacityPerAspect();
+            if (port instanceof IEssentiaPort essentiaPort) {
+                maxCapacity = essentiaPort.getMaxCapacityPerAspect();
             } else {
                 maxCapacity = 64; // Fallback for external containers (Standard Jar size)
             }

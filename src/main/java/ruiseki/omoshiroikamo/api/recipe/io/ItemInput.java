@@ -18,6 +18,7 @@ import com.google.gson.JsonObject;
 import ruiseki.omoshiroikamo.api.condition.ConditionContext;
 import ruiseki.omoshiroikamo.api.modular.IModularPort;
 import ruiseki.omoshiroikamo.api.modular.IPortType;
+import ruiseki.omoshiroikamo.api.modular.port.IItemPort;
 import ruiseki.omoshiroikamo.api.recipe.core.RecipeTickResult;
 import ruiseki.omoshiroikamo.api.recipe.expression.ExpressionParser;
 import ruiseki.omoshiroikamo.api.recipe.expression.IExpression;
@@ -26,7 +27,6 @@ import ruiseki.omoshiroikamo.api.recipe.expression.NBTListOperation;
 import ruiseki.omoshiroikamo.api.recipe.visitor.IRecipeVisitor;
 import ruiseki.omoshiroikamo.core.common.util.Logger;
 import ruiseki.omoshiroikamo.core.json.ItemJson;
-import ruiseki.omoshiroikamo.module.machinery.common.tile.item.AbstractItemIOPortTE;
 
 public class ItemInput extends AbstractModularRecipeInput {
 
@@ -118,11 +118,9 @@ public class ItemInput extends AbstractModularRecipeInput {
         int min = 0;
         int max = itemPort.getSizeInventory() - 1;
 
-        if (itemPort instanceof AbstractItemIOPortTE iiPort) {
-            min = iiPort.getSlotDefinition()
-                .getMinItemInput();
-            max = iiPort.getSlotDefinition()
-                .getMaxItemInput();
+        if (itemPort instanceof IItemPort iiPort) {
+            min = iiPort.getMinItemInput();
+            max = iiPort.getMaxItemInput();
         }
 
         if (min < 0) return 0;
