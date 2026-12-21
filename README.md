@@ -28,11 +28,11 @@ Each backport module can be individually enabled or disabled in the config.
 
 ![Backport Config](https://media.forgecdn.net/attachments/1389/517/z7214707883928_63d047db4be5142074322b35573e34d4.jpg)
 
-## Required Dependencies:
+## Required Dependencies
 
-- [StructureLib (>= 1.4.39)](https://github.com/GTNewHorizons/StructureLib)
-- [ModularUI2 (>= 2.3.79-1.7.10)](https://github.com/GTNewHorizons/ModularUI2)
-- [GTNHLib (>= 0.11.21)](https://github.com/GTNewHorizons/GTNHLib)
+- [StructureLib (>= 1.4.38)](https://github.com/GTNewHorizons/StructureLib)
+- [ModularUI2 (>= 2.3.90-1.7.10)](https://github.com/GTNewHorizons/ModularUI2)
+- [GTNHLib (>= 0.11.48)](https://github.com/GTNewHorizons/GTNHLib)
 
 ## Features
 

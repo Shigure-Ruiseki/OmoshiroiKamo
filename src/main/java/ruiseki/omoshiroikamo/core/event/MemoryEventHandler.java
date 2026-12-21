@@ -12,7 +12,6 @@ import cpw.mods.fml.common.network.FMLNetworkEvent;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ruiseki.omoshiroikamo.core.common.util.Logger;
-import ruiseki.omoshiroikamo.module.ids.IDsModule;
 
 /**
  * Handles world-related and connection-related events to manage memory and
@@ -61,9 +60,6 @@ public class MemoryEventHandler {
         Logger.info("Client disconnected from server. Clearing all caches.");
         for (Runnable cb : clientDisconnectCallbacks) {
             cb.run();
-        }
-        if (IDsModule.IDsNetworkTickHandler != null) {
-            IDsModule.IDsNetworkTickHandler.clear();
         }
     }
 }
