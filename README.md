@@ -6,12 +6,12 @@
 > [!CAUTION]
 > ### The Modular Machinery module has left this mod, and there is NO save compatibility.
 >
-> It moved to a standalone mod, **[OK Modular](https://github.com/Chlorine0808/OKModular)**.
+> It moved to a standalone mod, **[DIY Multiblock!](https://github.com/Chlorine0808/DIYMultiblock)**. Existing worlds will lose their machinery blocks and fluid canisters.
 
 ## About This Mod
 
 Omoshiroi Kamo is an open-source collection of modern mod backports for Minecraft 1.7.10.
-It brings newer mod from later Minecraft versions back into legacy modpacks.
+It brings newer mods from later Minecraft versions into legacy modpacks.
 
 Prefer for 1.7.10 tech packs, or any old-version modpack that wants modern features.
 Being open-source, contributions are always welcome — if you have ideas, fixes, or improvements,
@@ -30,24 +30,24 @@ Each backport module can be individually enabled or disabled in the config.
 
 ## Required Dependencies:
 
-*   [StructureLib](https://github.com/GTNewHorizons/StructureLib)
-*   [ModularUI2 (>= 2.3.73)](https://github.com/GTNewHorizons/ModularUI2)
-*   [GTNHLib (>= 0.11.9)](https://github.com/GTNewHorizons/GTNHLib)
+- [StructureLib (>= 1.4.39)](https://github.com/GTNewHorizons/StructureLib)
+- [ModularUI2 (>= 2.3.79-1.7.10)](https://github.com/GTNewHorizons/ModularUI2)
+- [GTNHLib (>= 0.11.21)](https://github.com/GTNewHorizons/GTNHLib)
 
-## Features:
+## Features
 
-### *I will add as much compatibility as I can.
+*I will add as much compatibility as I can.*
 
 ### Environmental Tech Clean-Room Rewrite (Open Source)
 
 A clean-room rewrite and backport of the modern Environmental Tech mod.
 All code has been rewritten, and all textures are original.
 
-- Quantum Extractor (Mine ores, resources, crystals from bedrock!)
+- Quantum Extractor (Mine ores, resources, and crystals from bedrock!)
 - Solar Array
-- Quantum Beacon (Give Multieffect by Energy)
-- Extractor NEI integration (Original GUI with lens, dimensions, blocks view)
-- Colored laser (like beacon)
+- Quantum Beacon (Grants multiple effects using energy)
+- Extractor NEI integration (Original GUI with lens, dimension, and block view)
+- Colored laser (Like a beacon)
 - Dimension-specific ore mining
 - Customizable structures
 
@@ -60,30 +60,30 @@ Advanced JSON-based multiblock structure system with in-game reloading and scann
 
 ### Modular Machinery Backport
 
-The Modular Machinery backport moved to a standalone mod, [OK Modular](https://github.com/Chlorine0808/OKModular).
+The Modular Machinery backport moved to a standalone mod, [DIY Multiblock!](https://github.com/Chlorine0808/DIYMultiblock).
 
 ### Chickens, More Chickens & Roost (Backport)
 
-- Over 50 Chicken Breeds Producing Ores, Materials, And Modded Items
-- Breeding System With Stats (Growth, Gain, Strength)
-- Breeding / Roost Automation
-- Supports most modded resources.
+- Over 50 chicken breeds producing ores, materials, and modded items
+- Breeding system with stats (Growth, Gain, Strength)
+- Breeding and roost automation
+- Support for most modded resources
 - Breeding trees and NEI integration
-- Can Have Trait It will Give Buff/Debuff (Can Turn Off In Config)
-- Max Growth/Gain/Strength caps configurable (defaults 10/10/10)
+- Traits that grant buffs or debuffs (configurable)
+- Configurable max Growth/Gain/Strength caps (default: 10/10/10)
 
 ![Chickens](https://media.forgecdn.net/attachments/1388/697/2025-11-11_13-12-17-png.png)
 ![Chickens](https://media.forgecdn.net/attachments/1393/409/2025-11-15_17-58-35-png.png)
 
 ### Fluid Cows (Backport)
 
-- Cows Generate Modded Fluids — Lava, Oil, Molten Metals, Mana, etc.
-- Like Chickens Have Stats (Growth, Gain, Strength)
-- Mob Info Compat & Most Resources from Other Mods.
-- Stall Automation
+- Cows that produce modded fluids — lava, oil, molten metals, mana, and more
+- Stats system like Chickens (Growth, Gain, Strength)
+- Mob Info compat and support for most modded resources
+- Stall automation
 - Breeding trees and NEI integration
-- Can Have Trait It will Give Buff/Debuff (Can Turn Off In Config)
-- Max Growth/Gain/Strength caps configurable (defaults 10/10/10)
+- Traits that grant buffs or debuffs (configurable)
+- Configurable max Growth/Gain/Strength caps (default: 10/10/10)
 
 ![Cows](https://media.forgecdn.net/attachments/1388/696/2025-11-11_12-45-23-png.png)
 ![Cows](https://media.forgecdn.net/attachments/1397/915/2025-11-19_19-23-22-png.png)
